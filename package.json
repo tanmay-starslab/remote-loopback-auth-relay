@@ -1,0 +1,108 @@
+{
+  "name": "remote-loopback-auth-relay",
+  "displayName": "Remote Loopback Auth Relay",
+  "description": "Completes localhost OAuth callbacks for authentication listeners running inside VS Code remote workspaces.",
+  "version": "0.1.0",
+  "publisher": "TanmaySingh97",
+  "license": "MIT",
+  "author": {
+    "name": "Tanmay Singh"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "remote",
+    "oauth",
+    "loopback",
+    "localhost",
+    "hpc",
+    "ssh",
+    "tunnel",
+    "gemini",
+    "authentication"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#101827",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onCommand:remoteLoopbackAuthRelay.relayFromClipboard",
+    "onCommand:remoteLoopbackAuthRelay.relayByPaste",
+    "onCommand:remoteLoopbackAuthRelay.showExecutionLocation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanmay-starslab/remote-loopback-auth-relay.git"
+  },
+  "homepage": "https://github.com/tanmay-starslab/remote-loopback-auth-relay#readme",
+  "bugs": {
+    "url": "https://github.com/tanmay-starslab/remote-loopback-auth-relay/issues"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "remoteLoopbackAuthRelay.relayFromClipboard",
+        "title": "Remote Loopback Auth: Relay Callback URL from Clipboard",
+        "category": "Remote Loopback Auth"
+      },
+      {
+        "command": "remoteLoopbackAuthRelay.relayByPaste",
+        "title": "Remote Loopback Auth: Paste and Relay Callback URL",
+        "category": "Remote Loopback Auth"
+      },
+      {
+        "command": "remoteLoopbackAuthRelay.showExecutionLocation",
+        "title": "Remote Loopback Auth: Show Execution Location",
+        "category": "Remote Loopback Auth"
+      }
+    ],
+    "configuration": {
+      "title": "Remote Loopback Auth Relay",
+      "properties": {
+        "remoteLoopbackAuthRelay.requestTimeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 120,
+          "description": "Maximum time, in seconds, to wait for the remote loopback listener to reply."
+        },
+        "remoteLoopbackAuthRelay.clearClipboardAfterRelay": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remove the callback URL from the clipboard after a successful relay when the clipboard still contains the same URL."
+        },
+        "remoteLoopbackAuthRelay.showStatusBarButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Relay OAuth status-bar command in remote VS Code windows."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "vscode:prepublish": "npm test",
+    "package": "npx --yes @vscode/vsce package",
+    "publish:marketplace": "npx --yes @vscode/vsce publish"
+  },
+  "files": [
+    "extension.js",
+    "src/**",
+    "media/icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "LICENSE"
+  ]
+}
